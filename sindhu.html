@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Shopping - Product Listing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1 class="title">🛒 Online Shopping Store</h1>
+
+  <div class="product-container" id="productContainer">
+    <!-- Products will load here -->
+  </div>
+
+  <script src="script.js"></script>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  color: #333;
+}
+
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 15px;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: scale(1.03);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+.product-category {
+  color: #777;
+  font-size: 14px;
+}
+
+.product-desc {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.product-price {
+  font-size: 16px;
+  color: green;
+  font-weight: bold;
+}
+
+.btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  background: #007bff;
+  border: none;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+const products = [
+  {
+    name: "Smartphone",
+    price: 15000,
+    category: "Electronics",
+    description: "Latest Android smartphone with high performance.",
+    image: "https://via.placeholder.com/300x200?text=Smartphone"
+  },
+  {
+    name: "Laptop",
+    price: 55000,
+    category: "Electronics",
+    description: "Powerful laptop for work and study.",
+    image: "https://via.placeholder.com/300x200?text=Laptop"
+  },
+  {
+    name: "Headphones",
+    price: 2000,
+    category: "Accessories",
+    description: "Noise-cancelling wireless headphones.",
+    image: "https://via.placeholder.com/300x200?text=Headphones"
+  },
+  {
+    name: "Shoes",
+    price: 3000,
+    category: "Fashion",
+    description: "Comfortable and stylish running shoes.",
+    image: "https://via.placeholder.com/300x200?text=Shoes"
+  }
+];
+
+const container = document.getElementById("productContainer");
+
+products.forEach(product => {
+  const card = document.createElement("div");
+  card.className = "product-card";
+
+  card.innerHTML = `
+    <img src="${product.image}" alt="${product.name}">
+    <div class="product-name">${product.name}</div>
+    <div class="product-category">${product.category}</div>
+    <div class="product-desc">${product.description}</div>
+    <div class="product-price"> ${product.price}</div>
+    <button class="btn">Add to Cart</button>
+  `;
+
+  container.appendChild(card);
+});
+</body>
+
+
